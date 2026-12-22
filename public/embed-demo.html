@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The New Year Kinetic Mobile widget on a plain HTML page.">
+  <title>New Year Kinetic Mobile · Embed Demo</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #f4f0e7; color: #233a32; font: 16px/1.5 system-ui, sans-serif }
+    main { max-width: 780px; margin: auto; padding: 20px 14px 28px }
+    h1 { margin: 0; font: 700 clamp(1.7rem, 5vw, 2.45rem)/1.1 Georgia, serif }
+    p { margin: 7px 0 11px }
+    details { margin-top: 9px }
+    a { color: #295343 }
+    summary, label { cursor: pointer }
+    #narrow:checked ~ #mobile-demo { max-width: 310px; margin-inline: auto }
+    footer { margin-top: 12px }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>New Year Kinetic Mobile</h1>
+    <p>Rotate the hanging sculpture or send a gust to try the widget.</p>
+    <input id="narrow" type="checkbox">
+    <label for="narrow">Use a narrow container</label>
+    <details>
+      <summary>Test a control on the host page</summary>
+      <p>This section belongs to the host page.</p>
+    </details>
+    <p role="status" id="receipt">The host is waiting for a widget event.</p>
+    <div id="mobile-demo"></div>
+    <footer><a href="./">Open Kinetic Mobile Studio</a></footer>
+  </main>
+  <script>
+    document.addEventListener('new-year-mobile:gust', ({ detail }) => {
+      document.getElementById('receipt').textContent = 'Gust to the ' + detail.direction + ' (' + detail.strength + '%).'
+    })
+    document.addEventListener('new-year-mobile:export', ({ detail }) => {
+      document.getElementById('receipt').textContent = 'Downloaded ' + detail.format.toUpperCase() + '.'
+    })
+  </script>
+  <script defer src="./new-year-mobile.js" data-target="#mobile-demo"></script>
+</body>
+</html>

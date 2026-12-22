@@ -1,0 +1,15 @@
+:host { all: initial; display: block; min-width: 0; font: 14px/1.45 system-ui, sans-serif; color: #233a32 }
+*, *::before, *::after { box-sizing: border-box }
+figure { margin: 0; border: 1px solid #d5ccba; border-radius: 12px; background: #f7f2e8 }
+.view { aspect-ratio: 1.55; position: relative; overflow: hidden; border-radius: 11px 11px 0 0; background: #152e28; touch-action: pan-y; cursor: grab }
+.view[data-dragging] { cursor: grabbing }
+.mobile-canvas { display: block; width: 100%; height: 100% }
+figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 11px 14px }
+strong { font: 700 17px/1.2 Georgia, serif; overflow-wrap: anywhere }
+.actions { display: flex; flex-wrap: wrap; gap: 6px }
+button { min-height: 34px; padding: 4px 9px; border: 1px solid #c5b9a2; border-radius: 6px; color: inherit; background: #fffcf5; font: inherit; cursor: pointer }
+button:hover { background: #ece5d7 }
+button:disabled { opacity: .6; cursor: progress }
+button:focus-visible, .view:focus-visible { outline: 2px solid #a47730; outline-offset: -2px }
+.empty { padding: 12px; color: #fff3d8 }
+[role=status] { padding: 0 14px 10px; margin: 0 }
